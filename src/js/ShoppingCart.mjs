@@ -26,13 +26,14 @@ export default class ShoppingCart {
     async init() {
         this.renderCartContents(this.items);
     }
-    renderCartContents(items) {
+
+    renderCartContents() {
         if (this.items == 0) {
             this.listElement.innerHTML = "<li>Your cart is empty!</li>";
             return;
         }
         
-        renderListWithTemplate(shoppingCartTemplate, this.listElement, items, undefined, true);
+        renderListWithTemplate(shoppingCartTemplate, this.listElement, this.items, undefined, true);
         
         this.items.forEach(item => {
             const rem = document.querySelector(`#remove-${item.Id}`);
@@ -42,5 +43,16 @@ export default class ShoppingCart {
                 this.renderCartContents(this.items);
             });
         });
+
+        const footerElement = document.querySelector(".cart-footer");
+        footerElement.classList.remove("hidden");
+
+        const totalElement = footerElement.querySelector(".cart-total");
+        const totalSpan = totalElement.querySelector("span");
+        totalSpan.textContent = this.items.reduce((sum, item) => {
+            console.log(sum);
+            console.log(item.FinalPrice);
+            return sum + item.FinalPrice;
+        }, 0).toFixed(2);
     }
 }

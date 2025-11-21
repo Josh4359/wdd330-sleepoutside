@@ -11,7 +11,6 @@ export default class ProductDetails {
 
         this.renderProductDetails();
 
-        // add listener to Add to Cart button
         document
             .getElementById("addToCart")
             .addEventListener("click", this.addProductToCart.bind(this));
@@ -33,7 +32,7 @@ export default class ProductDetails {
         productImage.src = product.Images.PrimaryLarge;
         productImage.alt = product.NameWithoutBrand;
 
-        document.getElementById('productPrice').textContent = product.FinalPrice;
+        document.getElementById('productPrice').textContent = `$${product.FinalPrice}`;
         document.getElementById('productColor').textContent = product.Colors[0].ColorName;
         document.getElementById('productDesc').innerHTML = product.DescriptionHtmlSimple;
 
