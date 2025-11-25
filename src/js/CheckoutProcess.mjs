@@ -1,4 +1,4 @@
-import { getLocalStorage } from "./utils.mjs";
+import { getLocalStorage, setLocalStorage, alertMessage, removeAllAlerts } from "./utils.mjs";
 import ExternalServices from "./ExternalServices.mjs";
 
 const services = new ExternalServices();
@@ -50,7 +50,9 @@ export default class CheckoutProcess {
     );
     itemNumElement.innerText = this.list.length;
     const amounts = this.list.map((item) => item.FinalPrice);
-    this.itemTotal = amounts.reduce((sum, item) => sum + item);
+    this.itemTotal = amounts.length > 0
+        ? amounts.reduce((sum, item) => sum + item)
+        : 0;
     summaryElement.innerText = `$${this.itemTotal}`;;
   }
 
@@ -88,8 +90,13 @@ export default class CheckoutProcess {
     try {
       const response = await services.checkout(order);
       console.log(response);
+      setLocalStorage("so-cart", []);
+      location.assign("../checkout/success.html");
     } catch (err) {
       console.log(err);
+      removeAllAlerts();
+      for (let message in err.message)
+        alertMessage(err.message[message]);
     }
   }
 }
